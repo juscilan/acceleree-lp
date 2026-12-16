@@ -35,6 +35,7 @@ A responsive, bilingual (Portuguese / English) landing page for **Acceleree Tech
 - **Cookie consent** — banner plus preference modal with four categories, persisted locally, and reopenable from the footer.
 - **Scroll animations** — reveal-on-scroll cards and animated metric counters, gated by `IntersectionObserver`.
 - **Scannable QR block** — the supplied logo PNG also contains a QR code; a dedicated section renders it large enough for phone cameras.
+- **Direct contact links** — the CTA heading opens WhatsApp (`+55 11 98167-1595`) and an email link points to `acceleree.tech@gmail.com`.
 - **Zero tooling** — open a static server and ship.
 
 ---
@@ -213,6 +214,8 @@ location.reload();
 ```
 
 ### Contact form
+
+The CTA heading links directly to WhatsApp via `https://wa.me/5511981671595`, and an adjacent link uses `mailto:acceleree.tech@gmail.com`. Both work without JavaScript.
 
 The form in `#contact` validates an email address with a regular expression and shows a translated success/error message in `#formStatus`. It is **front-end only** — nothing is sent to a server.
 

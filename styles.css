@@ -622,21 +622,6 @@ svg { display: block; }
 .process-step h3 { margin: 0 0 10px; font-family: "Space Grotesk", sans-serif; font-size: 1.12rem; font-weight: 600; }
 .process-step p { margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
 
-/* QR Code */
-.section--qr {
-  border-top: 1px solid rgba(255, 255, 255, 0.035);
-  background: linear-gradient(180deg, transparent, rgba(196, 167, 255, 0.025), transparent);
-}
-.qr { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); align-items: center; gap: 50px; }
-.qr__card {
-  padding: 22px;
-  border-radius: 24px;
-  background: #fff;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
-}
-.qr__image { display: block; width: 100%; height: auto; }
-.qr__copy { max-width: 540px; }
-
 /* CTA */
 .section--cta { padding-top: 80px; padding-bottom: 130px; }
 .cta-panel {
@@ -671,7 +656,22 @@ svg { display: block; }
   letter-spacing: -0.045em;
   line-height: 1.15;
 }
+.cta-panel__title-link {
+  display: inline-block;
+  color: inherit;
+  transition: opacity 0.25s ease, text-shadow 0.25s ease;
+}
+.cta-panel__title-link:hover { text-shadow: 0 0 28px rgba(124, 247, 212, 0.25); }
+.cta-panel__title-link:focus-visible { outline: 2px solid var(--mint); outline-offset: 6px; border-radius: 4px; }
 .cta-panel__lead { max-width: 580px; margin: 0 auto; color: var(--muted); line-height: 1.7; }
+.cta-panel__direct { margin: 16px 0 0; color: var(--muted); font-size: 0.9rem; }
+.cta-panel__email {
+  color: var(--mint);
+  font-weight: 600;
+  border-bottom: 1px solid rgba(124, 247, 212, 0.35);
+  transition: border-color 0.25s ease;
+}
+.cta-panel__email:hover { border-bottom-color: var(--mint); }
 .cta-form {
   display: flex;
   align-items: center;
@@ -938,10 +938,6 @@ svg { display: block; }
   .about { grid-template-columns: 1fr; gap: 50px; }
   .about__visual { width: min(100%, 560px); margin-inline: auto; }
   .process-grid { grid-template-columns: repeat(2, 1fr); gap: 34px 24px; }
-  .qr { grid-template-columns: 1fr; justify-items: center; gap: 34px; text-align: center; }
-  .qr__card { width: min(700px, 100%); }
-  .qr__copy { max-width: 640px; }
-  .qr__copy .section__lead { margin-inline: auto; }
   .footer__inner { justify-content: center; text-align: center; }
 }
 
@@ -973,19 +969,6 @@ svg { display: block; }
   .metric__value--symbol { font-size: 2rem; }
   .metric__label { font-size: 0.76rem; max-width: 110px; }
   .process-grid { grid-template-columns: 1fr; gap: 30px; }
-  .qr__card {
-    width: min(340px, 100%);
-    aspect-ratio: 1;
-    padding: 0;
-    border-radius: 18px;
-    overflow: hidden;
-  }
-  .qr__image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: left center;
-  }
   .section--cta { padding-top: 50px; padding-bottom: 90px; }
   .cta-panel { padding: 52px 22px; border-radius: 24px; }
   .cta-form { flex-direction: column; border-radius: 20px; padding: 12px; }
