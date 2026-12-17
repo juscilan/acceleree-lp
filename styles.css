@@ -622,6 +622,55 @@ svg { display: block; }
 .process-step h3 { margin: 0 0 10px; font-family: "Space Grotesk", sans-serif; font-size: 1.12rem; font-weight: 600; }
 .process-step p { margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
 
+.section--faq {
+  border-top: 1px solid rgba(255, 255, 255, 0.035);
+  background: linear-gradient(180deg, transparent, rgba(196, 167, 255, 0.02), transparent);
+}
+.faq-list { display: grid; gap: 12px; max-width: 860px; margin: 0 auto; }
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+.faq-item[open] {
+  border-color: rgba(124, 247, 212, 0.24);
+  background: linear-gradient(155deg, rgba(124, 247, 212, 0.07), rgba(255, 255, 255, 0.012));
+}
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 26px;
+  cursor: pointer;
+  list-style: none;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  color: var(--mint);
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item summary:focus-visible { outline: 2px solid var(--mint); outline-offset: -2px; border-radius: 16px; }
+.faq-item p {
+  margin: 0;
+  padding: 0 26px 24px;
+  max-width: 72ch;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
 /* CTA */
 .section--cta { padding-top: 80px; padding-bottom: 130px; }
 .cta-panel {
@@ -969,6 +1018,8 @@ svg { display: block; }
   .metric__value--symbol { font-size: 2rem; }
   .metric__label { font-size: 0.76rem; max-width: 110px; }
   .process-grid { grid-template-columns: 1fr; gap: 30px; }
+  .faq-item summary { padding: 18px 20px; font-size: 0.96rem; }
+  .faq-item p { padding: 0 20px 20px; }
   .section--cta { padding-top: 50px; padding-bottom: 90px; }
   .cta-panel { padding: 52px 22px; border-radius: 24px; }
   .cta-form { flex-direction: column; border-radius: 20px; padding: 12px; }

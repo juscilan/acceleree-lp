@@ -15,9 +15,10 @@ A responsive, bilingual (Portuguese / English) landing page for **Acceleree Tech
   - [Colors and typography](#colors-and-typography)
   - [Logo and QR code](#logo-and-qr-code)
   - [Cookie consent](#cookie-consent)
-  - [Contact form](#contact-form)
+  - [Contact links](#contact-links)
 - [Interaction details](#interaction-details)
 - [Accessibility](#accessibility)
+- [SEO](#seo)
 - [Browser support](#browser-support)
 - [Performance notes](#performance-notes)
 - [Deployment](#deployment)
@@ -36,6 +37,7 @@ A responsive, bilingual (Portuguese / English) landing page for **Acceleree Tech
 - **Scroll animations** — reveal-on-scroll cards and animated metric counters, gated by `IntersectionObserver`.
 - **Scannable QR block** — the supplied logo PNG also contains a QR code; a dedicated section renders it large enough for phone cameras.
 - **Direct contact links** — the CTA heading opens WhatsApp (`+55 11 98167-1595`) and an email link points to `acceleree.tech@gmail.com`.
+- **SEO-ready** — canonical and social metadata, JSON-LD structured data, visible FAQ, `robots.txt`, `sitemap.xml`, favicons and a 1200×630 share image.
 - **Zero tooling** — open a static server and ship.
 
 ---
@@ -60,19 +62,28 @@ No install, compile, or environment variables are required.
 
 ```text
 acceleree-lp/
-├── index.html        # Semantic markup: nav, hero, sections, footer, cookie UI
-├── styles.css        # Design system, layout, animations, responsive rules
-├── script.js         # Translation dictionary + all client-side behavior
+├── index.html            # Semantic markup, SEO metadata, JSON-LD, cookie UI
+├── styles.css            # Design system, layout, animations, responsive rules
+├── script.js             # Translation dictionary + all client-side behavior
+├── robots.txt            # Crawler directives and sitemap pointer
+├── sitemap.xml           # Single-URL sitemap for the landing page
 └── img/
-    └── logo-ms.png   # Source artwork used for the header/footer logo and the QR block
+    ├── horizontal-logo.jpg   # Header/footer brand
+    ├── vertical-logo.jpg     # Alternate brand artwork
+    ├── favicon.svg           # Browser tab icon
+    ├── apple-touch-icon.png  # iOS home-screen icon (180×180)
+    └── og-image.png          # Social share preview (1200×630)
 ```
 
 | File | Responsibility |
 | --- | --- |
-| `index.html` | Structure and translatable content. Portuguese is the default language in the markup. |
+| `index.html` | Structure, SEO metadata, structured data and translatable content. Portuguese is the default language in the markup. |
 | `styles.css` | CSS variables, components, keyframes, media queries, reduced-motion overrides. |
-| `script.js` | `translations` object, language switching, menu, form validation, counters, reveal effects, cookie consent. |
-| `img/logo-ms.png` | Single 8432×3640 PNG with a dark-on-white wordmark and embedded QR code. |
+| `script.js` | `translations` object, language switching, menu, counters, reveal effects, cookie consent. |
+| `robots.txt` / `sitemap.xml` | Crawl and index hints for the single landing-page URL. |
+| `img/horizontal-logo.jpg` | Brand image used in the header and footer. |
+| `img/favicon.svg` / `img/apple-touch-icon.png` | Icons for browsers and iOS home screen. |
+| `img/og-image.png` | Open Graph / Twitter Card preview image. |
 
 ---
 
@@ -86,8 +97,8 @@ acceleree-lp/
 | 4 | Services | `#services` | Four service cards: AI development, IT consulting, custom software, cloud & data. |
 | 5 | About | `#about` | Metrics panel and three differentiators. |
 | 6 | Process | `#process` | Four-step delivery approach. |
-| 7 | QR code | `#qr` | Large, unfiltered image on a white card so the QR code can be scanned. |
-| 8 | Contact CTA | `#contact` | Email capture form with client-side validation. |
+| 7 | FAQ | `#faq` | Visible questions and answers that mirror the `FAQPage` structured data. |
+| 8 | Contact CTA | `#contact` | Direct WhatsApp and email links. |
 | 9 | Footer | — | Brand, copyright, links, "Cookie preferences" button. |
 | 10 | Cookie UI | — | Consent banner and preference dialog rendered outside `<main>`. |
 
@@ -213,13 +224,9 @@ localStorage.removeItem("acceleree-cookie-consent");
 location.reload();
 ```
 
-### Contact form
+### Contact links
 
-The CTA heading links directly to WhatsApp via `https://wa.me/5511981671595`, and an adjacent link uses `mailto:acceleree.tech@gmail.com`. Both work without JavaScript.
-
-The form in `#contact` validates an email address with a regular expression and shows a translated success/error message in `#formStatus`. It is **front-end only** — nothing is sent to a server.
-
-To make it functional, replace the `submit` handler in `script.js` with a `fetch()` call to your endpoint. Keep the existing status element for accessible feedback.
+The CTA heading links directly to WhatsApp via `https://wa.me/5511981671595`, and an adjacent link uses `mailto:acceleree.tech@gmail.com`. Both work without JavaScript. The FAQ section repeats the same contact details as visible text, which helps search engines understand the business.
 
 ---
 
@@ -246,6 +253,31 @@ To make it functional, replace the `submit` handler in `script.js` with a `fetch
 - `prefers-reduced-motion: reduce` disables animations and reveals content immediately.
 
 Potential improvement: add a focus trap inside the cookie dialog for full modal keyboard containment.
+
+---
+
+## SEO
+
+Technical SEO is built into the static files — no plugin or build step required.
+
+| Item | Where | Notes |
+| --- | --- | --- |
+| Title, description, robots, canonical | `<head>` in `index.html` | Portuguese is the indexed default; the EN toggle changes `document.title` and `<html lang>` at runtime only. |
+| Open Graph / Twitter Card | `<head>` in `index.html` | Uses `img/og-image.png` (1200×630). |
+| Structured data | JSON-LD in `<head>` | `Organization`, `WebSite`, `WebPage`, four `Service` entries and `FAQPage`. FAQ answers match the visible `#faq` section. |
+| Crawling / indexing | `robots.txt`, `sitemap.xml` | One URL, `changefreq=monthly`. |
+| Favicons | `img/favicon.svg`, `img/apple-touch-icon.png` | Linked from `<head>`. |
+| Content | `index.html` | One `<h1>`, descriptive headings and `alt` text, internal anchor links, and a visible FAQ targeting long-tail questions. |
+
+### Publishing checklist
+
+1. Find and replace `https://SEU-DOMINIO.com.br` with the real production URL (HTTPS, no trailing slash). The token appears in the canonical, OG/Twitter tags, JSON-LD, `robots.txt` and `sitemap.xml`.
+2. Serve over HTTPS and confirm the canonical matches the final URL exactly.
+3. Validate the JSON-LD in Google's Rich Results Test and submit `sitemap.xml` in Search Console.
+4. Test the share preview with an Open Graph debugger / social preview tool.
+5. Keep the visible FAQ answers in sync with the `FAQPage` schema if you edit the copy.
+
+First-page rankings also depend on competition, content depth, backlinks and local signals (for example a complete Google Business Profile). This repo covers the technical and on-page foundation; off-page work happens after deployment.
 
 ---
 
@@ -287,10 +319,10 @@ Any static host works:
 
 Checklist before publishing:
 
-1. Replace or confirm the contact form target.
+1. Replace `https://SEU-DOMINIO.com.br` with the production URL (see [SEO](#seo)).
 2. Add real legal pages and link them from the footer if required in your jurisdiction.
 3. Connect the cookie consent choice to your analytics stack.
-4. Verify the QR code scans from a phone on the deployed URL.
+4. Submit the sitemap and request indexing in Google Search Console.
 5. Add a license file.
 
 No environment variables or server-side runtime are needed.
@@ -312,13 +344,11 @@ No environment variables or server-side runtime are needed.
 
 ## Possible next steps
 
-- Wire the form to a real endpoint or CRM.
 - Add privacy policy and terms pages.
-- Generate optimized logo and QR-only image assets.
 - Add a focus trap to the cookie dialog.
 - Integrate consent state with analytics tags.
-- Add Open Graph metadata and a social preview image.
 - Self-host fonts for offline and privacy-sensitive use.
+- Build dedicated service pages to target more keywords.
 
 ---
 

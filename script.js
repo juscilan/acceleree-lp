@@ -1,10 +1,12 @@
 const translations = {
   pt: {
-    pageTitle: "Acceleree Tech | Consultoria em TI & IA",
+    pageTitle: "Acceleree Tech | Consultoria em TI e IA em São Paulo",
     navToggle: "Abrir menu",
+    "brand.alt": "Acceleree Tech — consultoria em TI e desenvolvimento com IA",
     "nav.services": "Serviços",
     "nav.about": "Sobre",
     "nav.process": "Como atuamos",
+    "nav.faq": "FAQ",
     "nav.contact": "Contato",
     "nav.cta": "Fale com a gente",
     "hero.eyebrow": "Consultoria em TI & Desenvolvimento com IA",
@@ -52,14 +54,22 @@ const translations = {
     "process.s3.desc": "Design e engenharia trabalham juntos para criar a solução ideal.",
     "process.s4.title": "Evoluir",
     "process.s4.desc": "Medimos resultados e evoluímos o produto continuamente com dados.",
+    "faq.eyebrow": "Perguntas frequentes",
+    "faq.title": 'Dúvidas <span class="text-gradient">comuns</span>.',
+    "faq.lead": "Tudo o que você precisa saber antes de começar um projeto com a gente.",
+    "faq.q1": "O que a Acceleree Tech faz?",
+    "faq.a1": "Somos uma consultoria em TI e empresa de desenvolvimento de software com inteligência artificial. Atuamos da estratégia à entrega em projetos web, mobile, cloud, dados e soluções de IA.",
+    "faq.q2": "Como funciona o processo de desenvolvimento?",
+    "faq.a2": "Trabalhamos em quatro etapas: descoberta, estratégia, construção e evolução. Definimos arquitetura e prioridades com entregas rápidas e melhoramos o produto continuamente com base em dados.",
+    "faq.q3": "Vocês criam soluções com inteligência artificial?",
+    "faq.a3": "Sim. Desenvolvemos aplicações inteligentes que aprendem, automatizam e escalam — de copilotos a agentes autônomos — integrando IA ao seu produto e aos processos do seu negócio.",
+    "faq.q4": "Vocês atendem empresas fora de São Paulo?",
+    "faq.a4": "Sim. Trabalhamos de forma remota com empresas de diferentes cidades do Brasil, combinando atendimento estratégico com entrega ágil. Nosso time é baseado em São Paulo, SP.",
+    "faq.q5": "Como faço para falar com a Acceleree?",
+    "faq.a5": "Fale pelo WhatsApp no número (11) 98167-1595 ou por e-mail em acceleree.tech@gmail.com. Respondemos em até 24 horas com um primeiro olhar estratégico e sem compromisso.",
     "cta.eyebrow": "Vamos conversar",
     "cta.title": 'Pronto para <span class="text-gradient">acelerar</span> sua próxima ideia?',
     "cta.lead": "Conte o que você quer construir. Respondemos em até 24 horas com um primeiro olhar estratégico — sem compromisso.",
-    "cta.emailLabel": "Seu e-mail",
-    "cta.emailPlaceholder": "voce@empresa.com",
-    "cta.button": "Começar agora",
-    "cta.success": "Obrigado! Em breve entraremos em contato.",
-    "cta.error": "Digite um e-mail válido.",
     "cta.whatsappAria": "Abrir WhatsApp para +55 11 98167-1595",
     "cta.directLabel": "Ou envie um e-mail:",
     "cookies.bannerTitle": "Privacidade e cookies",
@@ -84,11 +94,13 @@ const translations = {
     "footer.cookies": "Preferências de cookies"
   },
   en: {
-    pageTitle: "Acceleree Tech | IT Consulting & AI",
+    pageTitle: "Acceleree Tech | IT Consulting & AI in São Paulo",
     navToggle: "Open menu",
+    "brand.alt": "Acceleree Tech — IT consulting and AI software development",
     "nav.services": "Services",
     "nav.about": "About",
     "nav.process": "How we work",
+    "nav.faq": "FAQ",
     "nav.contact": "Contact",
     "nav.cta": "Let's talk",
     "hero.eyebrow": "IT Consulting & AI-Powered Development",
@@ -136,14 +148,22 @@ const translations = {
     "process.s3.desc": "Design and engineering work together to create the ideal solution.",
     "process.s4.title": "Evolve",
     "process.s4.desc": "We measure results and continuously improve the product with data.",
+    "faq.eyebrow": "Frequently asked questions",
+    "faq.title": 'Common <span class="text-gradient">questions</span>.',
+    "faq.lead": "Everything you need to know before starting a project with us.",
+    "faq.q1": "What does Acceleree Tech do?",
+    "faq.a1": "We are an IT consulting and AI software development company. We handle everything from strategy to delivery across web, mobile, cloud, data, and AI solutions.",
+    "faq.q2": "How does your development process work?",
+    "faq.a2": "We work in four stages: discovery, strategy, build, and evolve. We define architecture and priorities with fast deliveries, then improve the product continuously with data.",
+    "faq.q3": "Do you build artificial intelligence solutions?",
+    "faq.a3": "Yes. We build intelligent applications that learn, automate, and scale — from copilots to autonomous agents — integrating AI into your product and business processes.",
+    "faq.q4": "Do you work with companies outside São Paulo?",
+    "faq.a4": "Yes. We work remotely with companies in different cities across Brazil, combining strategic support with agile delivery. Our team is based in São Paulo, SP.",
+    "faq.q5": "How can I contact Acceleree?",
+    "faq.a5": "Reach us on WhatsApp at +55 11 98167-1595 or by email at acceleree.tech@gmail.com. We reply within 24 hours with a first strategic look, no strings attached.",
     "cta.eyebrow": "Let's talk",
     "cta.title": 'Ready to <span class="text-gradient">accelerate</span> your next idea?',
     "cta.lead": "Tell us what you want to build. We'll reply within 24 hours with a first strategic look — no strings attached.",
-    "cta.emailLabel": "Your email",
-    "cta.emailPlaceholder": "you@company.com",
-    "cta.button": "Get started",
-    "cta.success": "Thanks! We'll be in touch soon.",
-    "cta.error": "Please enter a valid email.",
     "cta.whatsappAria": "Open WhatsApp for +55 11 98167-1595",
     "cta.directLabel": "Or email us:",
     "cookies.bannerTitle": "Privacy & cookies",
@@ -169,12 +189,8 @@ const translations = {
   }
 };
 
-let currentLang = "pt";
-const statusEl = document.getElementById("formStatus");
-
 function applyLanguage(lang) {
   if (!translations[lang]) return;
-  currentLang = lang;
   const t = translations[lang];
 
   document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
@@ -212,11 +228,6 @@ function applyLanguage(lang) {
   const toggle = document.getElementById("navToggle");
   if (toggle) toggle.setAttribute("aria-label", t.navToggle);
 
-  if (statusEl) {
-    statusEl.textContent = "";
-    statusEl.classList.remove("is-error");
-  }
-
   localStorage.setItem("acceleree-lang", lang);
 }
 
@@ -250,30 +261,27 @@ function onScroll() {
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-const form = document.getElementById("contactForm");
-const emailInput = document.getElementById("email");
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
-  statusEl.classList.toggle("is-error", !isValid);
-  statusEl.textContent = isValid ? translations[currentLang]["cta.success"] : translations[currentLang]["cta.error"];
-  if (isValid) {
-    form.reset();
-  } else {
-    emailInput.focus();
-  }
-});
-
 function animateCounter(el) {
+  if (el.dataset.counted === "true") return;
   const target = Number(el.dataset.target);
+  if (!Number.isFinite(target)) return;
+  el.dataset.counted = "true";
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    el.textContent = String(target);
+    return;
+  }
+
   const duration = 1400;
   const start = performance.now();
   const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+  el.textContent = "0";
 
   function frame(now) {
     const progress = Math.min((now - start) / duration, 1);
     el.textContent = String(Math.round(easeOut(progress) * target));
     if (progress < 1) requestAnimationFrame(frame);
+    else el.textContent = String(target);
   }
   requestAnimationFrame(frame);
 }
