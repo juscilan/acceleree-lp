@@ -32,7 +32,7 @@ A responsive, bilingual (Portuguese / English) landing page for **Acceleree Tech
 
 - **Ultra-modern dark design** — gradient accents, glassmorphism, ambient blurred orbs, animated geometric hero, scrolling marquee, and subtle grid overlays.
 - **Fully responsive** — three layout tiers: desktop, tablet (`<=900px`), and mobile (`<=640px`), with a collapsible mobile menu.
-- **Two languages** — instant PT/EN switch that translates every string, placeholder, ARIA label, image `alt`, and document title. The choice is saved in `localStorage`.
+- **Two languages** — instant PT/EN switch that translates every string, placeholder, ARIA label, image `alt`, document title and SEO metadata. EN gets a shareable, crawlable `/?lang=en` URL; the choice is saved in `localStorage`.
 - **Cookie consent** — banner plus preference modal with four categories, persisted locally, and reopenable from the footer.
 - **Scroll animations** — reveal-on-scroll cards and animated metric counters, gated by `IntersectionObserver`.
 - **Scannable QR block** — the supplied logo PNG also contains a QR code; a dedicated section renders it large enough for phone cameras.
@@ -258,26 +258,41 @@ Potential improvement: add a focus trap inside the cookie dialog for full modal 
 
 ## SEO
 
-Technical SEO is built into the static files — no plugin or build step required.
+Technical SEO is built into the static files — no plugin or build step required. Production domain: **https://acceleree.juscilan.com**.
 
 | Item | Where | Notes |
 | --- | --- | --- |
-| Title, description, robots, canonical | `<head>` in `index.html` | Portuguese is the indexed default; the EN toggle changes `document.title` and `<html lang>` at runtime only. |
+| Title, description, keywords, robots, canonical | `<head>` in `index.html` | Portuguese is the indexed default. The EN variant is crawlable at `/?lang=en`. |
+| Hreflang | `<head>` and `sitemap.xml` | `pt-BR`, `en` and `x-default` avoid language duplicate-content issues. |
+| Language-aware metadata | `script.js` | The PT/EN switch updates title, description, keywords, OG/Twitter tags, canonical and the URL. |
 | Open Graph / Twitter Card | `<head>` in `index.html` | Uses `img/og-image.png` (1200×630). |
-| Structured data | JSON-LD in `<head>` | `Organization`, `WebSite`, `WebPage`, four `Service` entries and `FAQPage`. FAQ answers match the visible `#faq` section. |
-| Crawling / indexing | `robots.txt`, `sitemap.xml` | One URL, `changefreq=monthly`. |
+| Structured data | JSON-LD in `<head>` | `Organization` (with `slogan` and `OfferCatalog`), `WebSite`, `WebPage` (with `keywords`), four `Service` entries and `FAQPage`. FAQ answers match the visible `#faq` section. |
+| Crawling / indexing | `robots.txt`, `sitemap.xml` | Two URLs (PT + EN), `changefreq=weekly`, explicit rules for search and AI crawlers. |
+| Performance hints | `<head>` | `preconnect` for fonts, `preload` + `fetchpriority` for the header logo. |
 | Favicons | `img/favicon.svg`, `img/apple-touch-icon.png` | Linked from `<head>`. |
 | Content | `index.html` | One `<h1>`, descriptive headings and `alt` text, internal anchor links, and a visible FAQ targeting long-tail questions. |
 
+### Keywords extracted from the site
+
+Primary (pt-BR): `consultoria em TI`, `desenvolvimento de software com IA`, `inteligência artificial`, `software sob medida`, `São Paulo`.
+
+Secondary (pt-BR): `cloud`, `dados`, `web`, `mobile`, `copilotos`, `agentes autônomos`, `arquitetura de software`, `roadmap tecnológico`, `migração para nuvem`, `engenharia de dados`.
+
+English: `IT consulting`, `AI development`, `custom software`, `cloud & data`, `São Paulo`.
+
+These terms were extracted from the hero, services, about, process and FAQ copy. They are used in the title, description, meta keywords, `WebPage.keywords`, image alt text, headings and visible FAQ answers. Keep them aligned if the copy changes.
+
 ### Publishing checklist
 
-1. Find and replace `https://SEU-DOMINIO.com.br` with the real production URL (HTTPS, no trailing slash). The token appears in the canonical, OG/Twitter tags, JSON-LD, `robots.txt` and `sitemap.xml`.
-2. Serve over HTTPS and confirm the canonical matches the final URL exactly.
-3. Validate the JSON-LD in Google's Rich Results Test and submit `sitemap.xml` in Search Console.
-4. Test the share preview with an Open Graph debugger / social preview tool.
-5. Keep the visible FAQ answers in sync with the `FAQPage` schema if you edit the copy.
+1. Deploy the static files over HTTPS at `acceleree.juscilan.com`; make sure redirects converge on this exact host (canonical and sitemap already use it).
+2. Verify the domain property in [Google Search Console](https://search.google.com/search-console).
+3. Submit `https://acceleree.juscilan.com/sitemap.xml` and use "Request indexing" for `/` and `/?lang=en`.
+4. Validate the JSON-LD in Google's [Rich Results Test](https://search.google.com/test/rich-results).
+5. Test the share preview with an Open Graph debugger / social preview tool.
+6. Keep the visible FAQ answers in sync with the `FAQPage` schema if you edit the copy.
+7. Create a Google Business Profile with the same phone and area for local signals.
 
-First-page rankings also depend on competition, content depth, backlinks and local signals (for example a complete Google Business Profile). This repo covers the technical and on-page foundation; off-page work happens after deployment.
+First-page rankings also depend on competition, content depth, backlinks and local signals. This repo covers the technical and on-page foundation; off-page work happens after deployment.
 
 ---
 
@@ -319,7 +334,7 @@ Any static host works:
 
 Checklist before publishing:
 
-1. Replace `https://SEU-DOMINIO.com.br` with the production URL (see [SEO](#seo)).
+1. Publish over HTTPS at `acceleree.juscilan.com`; the canonical and sitemap already point there (see [SEO](#seo)).
 2. Add real legal pages and link them from the footer if required in your jurisdiction.
 3. Connect the cookie consent choice to your analytics stack.
 4. Submit the sitemap and request indexing in Google Search Console.

@@ -1,6 +1,13 @@
 const translations = {
   pt: {
-    pageTitle: "Acceleree Tech | Consultoria em TI e IA em São Paulo",
+    pageTitle: "Acceleree Tech | Consultoria em TI, IA e Software em São Paulo",
+    pageDescription: "Consultoria em TI e desenvolvimento de software com IA em São Paulo. Soluções web, mobile, cloud e dados, do roadmap à entrega. WhatsApp (11) 98167-1595.",
+    keywords: "consultoria em TI, desenvolvimento de software com IA, inteligência artificial, software sob medida, São Paulo, cloud, dados, web, mobile, copilotos, agentes autônomos, arquitetura de software, roadmap tecnológico, migração para nuvem, engenharia de dados, IT consulting, AI development",
+    ogTitle: "Acceleree Tech | Consultoria em TI, IA e Software em São Paulo",
+    ogDescription: "Consultoria em TI e desenvolvimento de software com IA em São Paulo. Soluções web, mobile, cloud e dados, do roadmap à entrega.",
+    ogLocale: "pt_BR",
+    canonicalUrl: "https://acceleree.juscilan.com/",
+    imageAlt: "Acceleree Tech — consultoria em TI e desenvolvimento de software com inteligência artificial",
     navToggle: "Abrir menu",
     "brand.alt": "Acceleree Tech — consultoria em TI e desenvolvimento com IA",
     "nav.services": "Serviços",
@@ -94,7 +101,14 @@ const translations = {
     "footer.cookies": "Preferências de cookies"
   },
   en: {
-    pageTitle: "Acceleree Tech | IT Consulting & AI in São Paulo",
+    pageTitle: "Acceleree Tech | IT Consulting, AI & Software in São Paulo",
+    pageDescription: "IT consulting and AI-powered software development in São Paulo. Web, mobile, cloud and data solutions from roadmap to delivery. WhatsApp +55 11 98167-1595.",
+    keywords: "IT consulting, AI development, custom software, artificial intelligence, São Paulo, cloud, data, web, mobile, copilots, autonomous agents, software architecture, technology roadmap, cloud migration, data engineering",
+    ogTitle: "Acceleree Tech | IT Consulting, AI & Software in São Paulo",
+    ogDescription: "IT consulting and AI-powered software development in São Paulo. Web, mobile, cloud and data solutions from roadmap to delivery.",
+    ogLocale: "en_US",
+    canonicalUrl: "https://acceleree.juscilan.com/?lang=en",
+    imageAlt: "Acceleree Tech — IT consulting and AI-powered software development",
     navToggle: "Open menu",
     "brand.alt": "Acceleree Tech — IT consulting and AI software development",
     "nav.services": "Services",
@@ -196,6 +210,29 @@ function applyLanguage(lang) {
   document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
   document.title = t.pageTitle;
 
+  const setMeta = (selector, value) => {
+    const el = document.querySelector(selector);
+    if (el) el.content = value;
+  };
+  setMeta('meta[name="description"]', t.pageDescription);
+  setMeta('meta[name="keywords"]', t.keywords);
+  setMeta('meta[property="og:title"]', t.ogTitle);
+  setMeta('meta[property="og:description"]', t.ogDescription);
+  setMeta('meta[property="og:locale"]', t.ogLocale);
+  setMeta('meta[property="og:url"]', t.canonicalUrl);
+  setMeta('meta[property="og:image:alt"]', t.imageAlt);
+  setMeta('meta[name="twitter:title"]', t.ogTitle);
+  setMeta('meta[name="twitter:description"]', t.ogDescription);
+  setMeta('meta[name="twitter:image:alt"]', t.imageAlt);
+
+  const canonical = document.getElementById("canonical");
+  if (canonical) canonical.href = t.canonicalUrl;
+
+  const url = new URL(window.location.href);
+  if (lang === "en") url.searchParams.set("lang", "en");
+  else url.searchParams.delete("lang");
+  window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
     if (t[key] !== undefined) el.textContent = t[key];
@@ -235,8 +272,12 @@ document.querySelectorAll(".lang-switch__btn").forEach((btn) => {
   btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
 });
 
+const urlLang = new URLSearchParams(window.location.search).get("lang");
 const savedLang = localStorage.getItem("acceleree-lang");
-if (savedLang === "en") applyLanguage("en");
+const initialLang = urlLang === "en" || urlLang === "pt"
+  ? urlLang
+  : savedLang === "en" || savedLang === "pt" ? savedLang : "pt";
+if (initialLang !== "pt") applyLanguage(initialLang);
 
 const nav = document.getElementById("nav");
 const navToggle = document.getElementById("navToggle");
