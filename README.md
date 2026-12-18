@@ -47,6 +47,10 @@ A responsive, bilingual (Portuguese / English) landing page for **Acceleree Tech
 From the project root:
 
 ```bash
+npx serve .
+```
+
+```bash
 python3 -m http.server 8000
 ```
 
