@@ -101,10 +101,11 @@ acceleree-lp/
 | 4 | Services | `#services` | Four service cards: AI development, IT consulting, custom software, cloud & data. |
 | 5 | About | `#about` | Metrics panel and three differentiators. |
 | 6 | Process | `#process` | Four-step delivery approach. |
-| 7 | FAQ | `#faq` | Visible questions and answers that mirror the `FAQPage` structured data. |
-| 8 | Contact CTA | `#contact` | Direct WhatsApp and email links. |
-| 9 | Footer | — | Brand, copyright, links, "Cookie preferences" button. |
-| 10 | Cookie UI | — | Consent banner and preference dialog rendered outside `<main>`. |
+| 7 | Terceiro Setor | `#terceiro-setor` | Humanitarian actions supported by Acceleree (Ajude Moçambique campaign, Pix key and impact areas). |
+| 8 | FAQ | `#faq` | Visible questions and answers that mirror the `FAQPage` structured data. |
+| 9 | Contact CTA | `#contact` | Direct WhatsApp and email links. |
+| 10 | Footer | — | Brand, copyright, links, "Cookie preferences" button. |
+| 11 | Cookie UI | — | Consent banner and preference dialog rendered outside `<main>`. |
 
 ---
 

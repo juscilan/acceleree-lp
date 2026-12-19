@@ -439,6 +439,7 @@ svg { display: block; }
 .section--services { background: linear-gradient(180deg, transparent, rgba(91, 140, 255, 0.025), transparent); }
 .section--about { border-top: 1px solid rgba(255, 255, 255, 0.035); }
 .section--process { background: linear-gradient(180deg, transparent, rgba(124, 247, 212, 0.02), transparent); }
+.section--social { background: linear-gradient(180deg, transparent, rgba(196, 167, 255, 0.025), transparent); }
 .section__head { max-width: 800px; margin: 0 auto 62px; text-align: center; }
 .section__head--row {
   display: flex;
@@ -621,6 +622,128 @@ svg { display: block; }
 .process-step:last-child .process-step__line { opacity: 0.3; }
 .process-step h3 { margin: 0 0 10px; font-family: "Space Grotesk", sans-serif; font-size: 1.12rem; font-weight: 600; }
 .process-step p { margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+
+/* Terceiro Setor */
+.social-panel {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 70px;
+  padding: 64px 56px;
+  border: 1px solid rgba(196, 167, 255, 0.18);
+  border-radius: 32px;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(124, 247, 212, 0.1), transparent 42%),
+    radial-gradient(circle at 88% 88%, rgba(196, 167, 255, 0.13), transparent 45%),
+    #0b1020;
+  box-shadow: var(--shadow);
+}
+.social-panel__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at 50% 50%, #000, transparent 75%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000, transparent 75%);
+}
+.social-panel__glow {
+  position: absolute;
+  top: -120px; right: -80px;
+  width: 360px; height: 360px;
+  border-radius: 50%;
+  background: rgba(196, 167, 255, 0.12);
+  filter: blur(90px);
+}
+.social-panel__copy, .social-impact { position: relative; }
+.social-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+.social-tag {
+  padding: 7px 13px;
+  border: 1px solid rgba(124, 247, 212, 0.22);
+  border-radius: 100px;
+  background: rgba(124, 247, 212, 0.07);
+  color: var(--mint);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.social-tag + .social-tag {
+  border-color: rgba(196, 167, 255, 0.22);
+  background: rgba(196, 167, 255, 0.07);
+  color: var(--purple);
+}
+.social-panel__kicker { margin: 0 0 12px; color: var(--purple); font-size: 0.85rem; font-weight: 600; }
+.social-panel__title {
+  margin: 0 0 16px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+.social-panel__desc { margin: 0 0 20px; color: var(--muted); font-size: 0.95rem; line-height: 1.75; }
+.social-panel__quote {
+  margin: 0 0 28px;
+  padding-left: 16px;
+  border-left: 2px solid rgba(124, 247, 212, 0.4);
+  font-size: 0.92rem;
+  font-style: italic;
+  line-height: 1.65;
+}
+.social-panel__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.social-panel__pix { margin: 22px 0 0; color: var(--muted-2); font-size: 0.8rem; }
+.social-panel__pix strong { color: var(--text); font-family: "Space Grotesk", sans-serif; letter-spacing: 0.03em; }
+
+.social-impact {
+  align-self: center;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.012));
+}
+.social-impact__label {
+  margin: 0 0 22px;
+  color: var(--mint);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.social-impact__list { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.social-impact__item { display: flex; align-items: flex-start; gap: 14px; }
+.social-impact__icon {
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  width: 40px; height: 40px;
+  border: 1px solid rgba(196, 167, 255, 0.16);
+  border-radius: 12px;
+  background: rgba(196, 167, 255, 0.07);
+  color: var(--purple);
+}
+.social-impact__item strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+.social-impact__item p { margin: 0; color: var(--muted); font-size: 0.82rem; line-height: 1.6; }
+.social-impact__footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  color: var(--muted-2);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+.social-impact__dot { flex: 0 0 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); }
 
 .section--faq {
   border-top: 1px solid rgba(255, 255, 255, 0.035);
@@ -948,6 +1071,7 @@ svg { display: block; }
   .hero-orb__core { width: 165px; height: 165px; }
   .services-grid { grid-template-columns: repeat(2, 1fr); }
   .about { gap: 50px; }
+  .social-panel { grid-template-columns: 1fr; gap: 44px; padding: 52px 44px; }
 }
 
 @media (max-width: 900px) {
@@ -1018,6 +1142,9 @@ svg { display: block; }
   .metric__value--symbol { font-size: 2rem; }
   .metric__label { font-size: 0.76rem; max-width: 110px; }
   .process-grid { grid-template-columns: 1fr; gap: 30px; }
+  .social-panel { padding: 38px 24px; border-radius: 24px; }
+  .social-panel__actions .btn { width: 100%; }
+  .social-impact { padding: 24px 20px; }
   .faq-item summary { padding: 18px 20px; font-size: 0.96rem; }
   .faq-item p { padding: 0 20px 20px; }
   .section--cta { padding-top: 50px; padding-bottom: 90px; }
